@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ car.fullName }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <a href="{{ path('cars_index') }}" class="link-secondary">Retour aux voitures</a>
+
+    <div class="row g-4 mt-1">
+        <div class="col-lg-7">
+            <img src="{{ asset('uploads/' ~ car.coverImage) }}" class="car-cover rounded shadow-sm" alt="{{ car.fullName }}">
+        </div>
+
+        <div class="col-lg-5">
+            <p class="text-secondary mb-0">{{ car.brand }}</p>
+            <h1 class="fw-bold">{{ car.model }}</h1>
+            <p class="fs-2 fw-bold text-accent">{{ car.price|number_format(0, ',', ' ') }} €</p>
+
+            <table class="table">
+                <tbody>
+                    <tr><th scope="row">Kilométrage</th><td class="text-end">{{ car.km|number_format(0, ',', ' ') }} km</td></tr>
+                    <tr><th scope="row">Mise en circulation</th><td class="text-end">{{ car.year }}</td></tr>
+                    <tr><th scope="row">Nombre de propriétaires</th><td class="text-end">{{ car.owners }}</td></tr>
+                    <tr><th scope="row">Cylindrée</th><td class="text-end">{{ car.displacement > 0 ? car.displacement|number_format(0, ',', ' ') ~ ' cm³' : 'Sans objet' }}</td></tr>
+                    <tr><th scope="row">Puissance</th><td class="text-end">{{ car.power }} ch</td></tr>
+                    <tr><th scope="row">Carburant</th><td class="text-end">{{ car.fuel }}</td></tr>
+                    <tr><th scope="row">Transmission</th><td class="text-end">{{ car.transmission }}</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-3">
+        <div class="col-lg-7">
+            <h2 class="h4 fw-bold">Description</h2>
+            <p>{{ car.description|nl2br }}</p>
+        </div>
+        <div class="col-lg-5">
+            <h2 class="h4 fw-bold">Options</h2>
+            <p>{{ car.options ? car.options|nl2br : 'Aucune option renseignée.' }}</p>
+        </div>
+    </div>
+
+    <h2 class="h4 fw-bold mt-4 mb-3">Galerie</h2>
+    {% if car.images|length > 0 %}
+        <div id="carCarousel" class="carousel slide rounded overflow-hidden shadow-sm">
+            <div class="carousel-inner">
+                {% for image in car.images %}
+                    <div class="carousel-item {{ loop.first ? 'active' }}">
+                        <img src="{{ asset('uploads/' ~ image.fileName) }}" class="car-slide" alt="{{ image.caption }}">
+                        <p class="bg-garage text-white text-center mb-0 py-2">{{ image.caption }} ({{ loop.index }}/{{ loop.length }})</p>
+                    </div>
+                {% endfor %}
+            </div>
+            {% if car.images|length > 1 %}
+                <button class="carousel-control-prev" type="button" data-bs-target="#carCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Précédente</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Suivante</span>
+                </button>
+            {% endif %}
+        </div>
+    {% else %}
+        <p class="text-secondary">Pas encore d'image dans la galerie.</p>
+    {% endif %}
+</div>
+{% endblock %}

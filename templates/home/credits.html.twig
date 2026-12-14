@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Crédits photos{% endblock %}
+
+{% set photos = [
+    {file: 'golf.jpg', title: '2020 Volkswagen Golf Style 1.5 Front', author: 'Vauxford', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/?curid=93888406'},
+    {file: 'golf-arriere.jpg', title: '2020 Volkswagen Golf Style 1.5 Rear', author: 'Vauxford', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/?curid=93888408'},
+    {file: 'golf-interieur.jpg', title: 'Volkswagen Golf VIII phase 2 (intérieur)', author: 'Y.Leclercq', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/?curid=144861911'},
+    {file: '208.jpg', title: 'Peugeot 208 II 1.2 PureTech 100 (2021) (52075685626)', author: 'Charles from Port Chester, New York', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0', source: 'https://commons.wikimedia.org/?curid=179338302'},
+    {file: '208-arriere.jpg', title: 'Peugeot 208 II 1.2 PureTech 100 (2021) (52185988757)', author: 'Charles from Port Chester, New York', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0', source: 'https://commons.wikimedia.org/?curid=179338301'},
+    {file: '208-interieur.jpg', title: '2020 Peugeot e-208 Interior', author: 'Vauxford', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/?curid=86797107'},
+    {file: 'bmw.jpg', title: 'BMW 3-Series Touring (G21) 330e (2021) (53326925844)', author: 'Charles from Port Chester, New York', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0', source: 'https://commons.wikimedia.org/?curid=173765694'},
+    {file: 'bmw-arriere.jpg', title: 'BMW 3-Series Touring (G21) 330e (2021) (53326925824)', author: 'Charles from Port Chester, New York', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0', source: 'https://commons.wikimedia.org/?curid=173765688'},
+    {file: 'bmw-interieur.jpg', title: '2023 BMW 318i dashboard', author: 'Michał Derela', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/?curid=149188385'},
+    {file: 'rav4.jpg', title: '2019 Toyota RAV4 Excel Hybrid CVT 2.5 Front', author: 'Vauxford', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/?curid=81827981'},
+    {file: 'rav4-arriere.jpg', title: '2019 Toyota RAV4 Excel Hybrid CVT 2.5 Rear', author: 'Vauxford', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/?curid=81827979'},
+    {file: 'rav4-interieur.jpg', title: 'Toyota RAV4 4x2 XLE 2019 Interior', author: 'Captainmorlypogi1959', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/?curid=188414789'},
+    {file: 'tesla.jpg', title: 'White Tesla Model 3 (front)', author: 'Fiver, der Hellseher', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/?curid=109485751'},
+    {file: 'tesla-arriere.jpg', title: '2021 Tesla Model 3, rear 11.10.21', author: 'Kevauto', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/?curid=113753165'},
+    {file: 'tesla-interieur.jpg', title: 'The Model 3 Interior', author: 'Steve Jurvetson', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0', source: 'https://commons.wikimedia.org/?curid=61376690'},
+    {file: 'volvo.jpg', title: '2018 Volvo V60 Momentum PRO D4 Automatic 2.0 Front', author: 'Vauxford', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/?curid=76331357'},
+    {file: 'volvo-arriere.jpg', title: '2018 Volvo V60 Momentum PRO D4 Automatic 2.0 Rear', author: 'Vauxford', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/?curid=76331354'},
+    {file: 'volvo-interieur.jpg', title: '2018 Volvo V60 Interior', author: 'Vauxford', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0', source: 'https://commons.wikimedia.org/?curid=71053122'}
+] %}
+
+{% block body %}
+<div class="container py-5">
+    <h1 class="fw-bold">Crédits photos</h1>
+    <p class="text-secondary">Les photos des voitures de démonstration viennent de Wikimedia Commons. Elles ont été redimensionnées et peuvent être recadrées à l'affichage.</p>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr><th scope="col">Photo</th><th scope="col">Titre et source</th><th scope="col">Auteur</th><th scope="col">Licence</th></tr>
+            </thead>
+            <tbody>
+                {% for photo in photos %}
+                    <tr>
+                        <td><img src="{{ asset('uploads/demo/' ~ photo.file) }}" width="96" height="60" class="object-fit-cover rounded" alt="" loading="lazy"></td>
+                        <td><a href="{{ photo.source }}" class="link-dark">{{ photo.title }}</a></td>
+                        <td>{{ photo.author }}</td>
+                        <td><a href="{{ photo.licenseUrl }}" class="link-dark">{{ photo.license }}</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

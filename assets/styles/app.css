@@ -1,0 +1,57 @@
+:root {
+    --garage-dark: #16202b;
+    --garage-accent: #c8371f;
+    --garage-accent-dark: #a32b17;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f5f6f7;
+}
+
+main {
+    flex: 1;
+}
+
+.bg-garage {
+    background: var(--garage-dark);
+}
+
+.text-accent {
+    color: var(--garage-accent);
+}
+
+.btn-accent {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--garage-accent);
+    --bs-btn-border-color: var(--garage-accent);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--garage-accent-dark);
+    --bs-btn-hover-border-color: var(--garage-accent-dark);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--garage-accent-dark);
+    --bs-btn-active-border-color: var(--garage-accent-dark);
+}
+
+.navbar .nav-link.active {
+    box-shadow: inset 0 -2px 0 var(--garage-accent);
+}
+
+.car-card img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.car-cover {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.car-slide {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}

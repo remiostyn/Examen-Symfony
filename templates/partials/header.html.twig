@@ -1,0 +1,22 @@
+{% set currentRoute = app.request.attributes.get('_route') %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-garage py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{{ path('homepage') }}">Garage du Centre</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Ouvrir le menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-3 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link {{ currentRoute == 'homepage' ? 'active' }}" href="{{ path('homepage') }}">Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ currentRoute in ['cars_index', 'cars_show'] ? 'active' }}" href="{{ path('cars_index') }}">Vente</a>
+                </li>
+            </ul>
+            <a href="{{ path('cars_create') }}" class="btn btn-accent">Ajouter une voiture</a>
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Une erreur est survenue{% endblock %}
+
+{% block body %}
+<div class="container py-5 text-center">
+    <p class="display-1 fw-bold text-accent mb-0">{{ status_code }}</p>
+    <h1 class="fw-bold">Une erreur est survenue</h1>
+    <p class="text-secondary">Le site rencontre un problème. Veuillez réessayer dans quelques instants.</p>
+    <a href="{{ path('cars_index') }}" class="btn btn-accent">Voir les voitures en vente</a>
+</div>
+{% endblock %}

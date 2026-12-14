@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Page introuvable{% endblock %}
+
+{% block body %}
+<div class="container py-5 text-center">
+    <p class="display-1 fw-bold text-accent mb-0">{{ status_code }}</p>
+    <h1 class="fw-bold">Page introuvable</h1>
+    <p class="text-secondary">Cette page n'existe pas, ou la voiture a déjà été vendue.</p>
+    <a href="{{ path('cars_index') }}" class="btn btn-accent">Voir les voitures en vente</a>
+</div>
+{% endblock %}

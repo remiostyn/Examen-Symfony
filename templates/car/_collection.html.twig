@@ -1,0 +1,33 @@
+{% block _car_images_row %}
+    <fieldset class="mb-3">
+        <legend class="h5 fw-bold">Galerie d'images</legend>
+        <p class="text-secondary small">Ajoutez autant d'images que nécessaire (jpg, png ou webp, 5 Mo maximum par image).</p>
+
+        {{ form_widget(form) }}
+        {{ form_errors(form) }}
+
+        {% set next = 0 %}
+        {% for key, child in form %}
+            {% set next = max(next, key + 1) %}
+        {% endfor %}
+        <input type="hidden" id="widgets-counter" value="{{ next }}">
+        <button type="button" id="add-image" class="btn btn-outline-dark btn-sm">Ajouter une image</button>
+    </fieldset>
+{% endblock %}
+
+{% block _car_images_entry_row %}
+    {{ form_widget(form) }}
+{% endblock %}
+
+{% block _car_images_entry_widget %}
+    <div class="border rounded p-3 mb-3" id="block_{{ id }}">
+        {{ form_errors(form) }}
+        <div class="row g-2 align-items-start">
+            <div class="col-md-5">{{ form_row(form.file) }}</div>
+            <div class="col-md-5">{{ form_row(form.caption) }}</div>
+            <div class="col-md-2 pt-md-4">
+                <button type="button" class="btn btn-outline-danger btn-sm mt-md-2" data-action="delete" data-target="#block_{{ id }}">Supprimer</button>
+            </div>
+        </div>
+    </div>
+{% endblock %}

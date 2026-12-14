@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter une voiture{% endblock %}
+
+{% form_theme myForm 'bootstrap_5_layout.html.twig' 'car/_collection.html.twig' %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <h1 class="fw-bold mb-4">Ajouter une voiture</h1>
+
+            <div class="card border-0 shadow-sm p-4">
+                {{ form_start(myForm, {'attr': {'novalidate': 'novalidate'}}) }}
+                    {{ form_errors(myForm) }}
+                    {% if myForm.vars.submitted and not myForm.vars.valid %}
+                        <div class="alert alert-danger">
+                            Le formulaire contient des erreurs. Pour des raisons de sécurité, le navigateur vide les champs d'images : choisissez-les à nouveau.
+                        </div>
+                    {% endif %}
+
+                    <div class="row">
+                        {% for field in ['brand', 'model', 'km', 'price', 'owners', 'year', 'displacement', 'power', 'fuel', 'transmission'] %}
+                            <div class="col-md-6">{{ form_row(myForm[field]) }}</div>
+                        {% endfor %}
+                    </div>
+
+                    {{ form_row(myForm.description) }}
+                    {{ form_row(myForm.options) }}
+                    {{ form_row(myForm.coverFile) }}
+                    {{ form_row(myForm.images) }}
+
+                    <div class="d-flex justify-content-end gap-2 border-top pt-4">
+                        <a href="{{ path('cars_index') }}" class="btn btn-outline-secondary">Annuler</a>
+                        <button type="submit" class="btn btn-accent">Ajouter la voiture</button>
+                    </div>
+                {{ form_end(myForm) }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ encore_entry_script_tags('car') }}
+{% endblock %}
